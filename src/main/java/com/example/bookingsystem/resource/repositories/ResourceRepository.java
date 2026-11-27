@@ -1,0 +1,14 @@
+package com.example.bookingsystem.resource.repositories;
+
+import com.example.bookingsystem.resource.entities.Resource;
+import com.example.bookingsystem.resource.enums.ResourceType;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ResourceRepository extends JpaRepository<Resource, Long> {
+    List<Resource> findByOrganizationIdOrderByNameAsc(Long organizationId);
+    List<Resource> findByOrganizationIdAndTypeOrderByNameAsc(Long organizationId, ResourceType type);
+    Optional<Resource> findByIdAndOrganizationId(Long id, Long organizationId);
+}

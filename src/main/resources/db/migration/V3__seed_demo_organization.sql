@@ -1,0 +1,1 @@
+INSERT INTO organization (name, slug) VALUES ('Demo Organization', 'demo');
