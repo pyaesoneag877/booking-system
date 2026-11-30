@@ -1,4 +1,4 @@
-package com.example.bookingsystem.resource.dtos;
+package com.example.bookingsystem.resource.dtos.resource;
 
 import com.example.bookingsystem.resource.enums.ResourceType;
 import jakarta.validation.constraints.Min;

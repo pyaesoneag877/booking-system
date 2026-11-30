@@ -1,4 +1,4 @@
-package com.example.bookingsystem.resource.dtos;
+package com.example.bookingsystem.resource.dtos.resource;
 
 import com.example.bookingsystem.resource.entities.Resource;
 import com.example.bookingsystem.resource.enums.ResourceType;

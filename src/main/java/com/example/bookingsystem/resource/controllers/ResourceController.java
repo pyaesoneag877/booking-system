@@ -1,7 +1,7 @@
 package com.example.bookingsystem.resource.controllers;
 
-import com.example.bookingsystem.resource.dtos.ResourceRequestDTO;
-import com.example.bookingsystem.resource.dtos.ResourceResponseDTO;
+import com.example.bookingsystem.resource.dtos.resource.ResourceRequestDTO;
+import com.example.bookingsystem.resource.dtos.resource.ResourceResponseDTO;
 import com.example.bookingsystem.resource.enums.ResourceType;
 import com.example.bookingsystem.resource.services.ResourceService;
 import jakarta.validation.Valid;

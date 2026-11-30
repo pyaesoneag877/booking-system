@@ -1,8 +1,8 @@
 package com.example.bookingsystem.resource.services;
 
 import com.example.bookingsystem.common.exception.ResourceNotFoundException;
-import com.example.bookingsystem.resource.dtos.ResourceRequestDTO;
-import com.example.bookingsystem.resource.dtos.ResourceResponseDTO;
+import com.example.bookingsystem.resource.dtos.resource.ResourceRequestDTO;
+import com.example.bookingsystem.resource.dtos.resource.ResourceResponseDTO;
 import com.example.bookingsystem.resource.entities.Resource;
 import com.example.bookingsystem.resource.enums.ResourceType;
 import com.example.bookingsystem.resource.repositories.ResourceRepository;
