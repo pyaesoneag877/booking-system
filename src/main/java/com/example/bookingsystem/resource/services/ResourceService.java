@@ -6,6 +6,7 @@ import com.example.bookingsystem.resource.dtos.resource.ResourceResponseDTO;
 import com.example.bookingsystem.resource.entities.Resource;
 import com.example.bookingsystem.resource.enums.ResourceType;
 import com.example.bookingsystem.resource.repositories.ResourceRepository;
+import com.example.bookingsystem.resource.services.auth.CurrentUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,14 +16,14 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ResourceService {
-    private static final Long DEFAULT_ORGANIZATION_ID = 1L;
+    private final CurrentUser currentUser;
 
     private final ResourceRepository repository;
 
     @Transactional
     public ResourceResponseDTO create(ResourceRequestDTO request){
         Resource resource = new Resource();
-        resource.setOrganizationId(DEFAULT_ORGANIZATION_ID);
+        resource.setOrganizationId(currentUser.organizationId());
         apply(resource, request);
         Resource saved = repository.save(resource);
         return ResourceResponseDTO.from(saved);
@@ -31,8 +32,8 @@ public class ResourceService {
     @Transactional(readOnly = true)
     public List<ResourceResponseDTO> findAll(ResourceType type){
         List<Resource> resources = (type == null)
-        ? repository.findByOrganizationIdOrderByNameAsc(DEFAULT_ORGANIZATION_ID)
-        : repository.findByOrganizationIdAndTypeOrderByNameAsc(DEFAULT_ORGANIZATION_ID, type);
+        ? repository.findByOrganizationIdOrderByNameAsc(currentUser.organizationId())
+        : repository.findByOrganizationIdAndTypeOrderByNameAsc(currentUser.organizationId(), type);
         return resources.stream().map(ResourceResponseDTO::from).toList();
     }
 
@@ -54,7 +55,7 @@ public class ResourceService {
     }
 
     private Resource getOrThrow(Long id){
-        return repository.findByIdAndOrganizationId(id, DEFAULT_ORGANIZATION_ID)
+        return repository.findByIdAndOrganizationId(id, currentUser.organizationId())
                 .orElseThrow(() -> new ResourceNotFoundException("Resource " + id + " not found"));
     }
 

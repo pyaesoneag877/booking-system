@@ -13,6 +13,7 @@ import com.example.bookingsystem.resource.enums.BookingStatus;
 import com.example.bookingsystem.resource.repositories.ResourceRepository;
 import com.example.bookingsystem.resource.repositories.booking.BookingRepository;
 import com.example.bookingsystem.resource.repositories.customer.CustomerRepository;
+import com.example.bookingsystem.resource.services.auth.CurrentUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -26,7 +27,7 @@ import java.time.Instant;
 @Service
 @RequiredArgsConstructor
 public class BookingService {
-    private static final Long DEFAULT_ORGANIZATION_ID = 1L;
+    private final CurrentUser currentUser;
 
     private final BookingRepository bookingRepository;
     private final ResourceRepository resourceRepository;
@@ -39,19 +40,19 @@ public class BookingService {
         }
 
         Resource resource = resourceRepository
-                .findByIdAndOrganizationId(request.resourceId(), DEFAULT_ORGANIZATION_ID)
+                .findByIdAndOrganizationId(request.resourceId(), currentUser.organizationId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Resource " + request.resourceId() + " not found"));
         if (!resource.isActive()) {
             throw new BadRequestException("Resource " + resource.getId() + " is not active");
         }
 
-        customerRepository.findByIdAndOrganizationId(request.customerId(), DEFAULT_ORGANIZATION_ID)
+        customerRepository.findByIdAndOrganizationId(request.customerId(), currentUser.organizationId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Customer " + request.customerId() + " not found"));
 
         Booking booking = new Booking();
-        booking.setOrganizationId(DEFAULT_ORGANIZATION_ID);
+        booking.setOrganizationId(currentUser.organizationId());
         booking.setResourceId(request.resourceId());
         booking.setCustomerId(request.customerId());
         booking.setStartTime(request.startTime());
@@ -76,7 +77,7 @@ public class BookingService {
 
         Pageable pageable = PageRequest.of(page, pageSize, Sort.by("startTime").ascending());
         Page<Booking> result = bookingRepository.findAll(
-                BookingSpecifications.search(DEFAULT_ORGANIZATION_ID, resourceId, customerId, status, from, to),
+                BookingSpecifications.search(currentUser.organizationId(), resourceId, customerId, status, from, to),
                 pageable);
         return PageResponse.from(result.map(BookingResponseDTO::from));
     }
@@ -113,7 +114,7 @@ public class BookingService {
     }
 
     private Booking getOrThrow(Long id) {
-        return bookingRepository.findByIdAndOrganizationId(id, DEFAULT_ORGANIZATION_ID)
+        return bookingRepository.findByIdAndOrganizationId(id, currentUser.organizationId())
                 .orElseThrow(() -> new ResourceNotFoundException("Booking " + id + " not found"));
     }
 

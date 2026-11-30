@@ -2,6 +2,7 @@ package com.example.bookingsystem.resource.services.auth;
 
 import com.example.bookingsystem.common.exception.ConflictException;
 import com.example.bookingsystem.common.exception.UnauthorizedException;
+import com.example.bookingsystem.resource.dtos.auth.AuthResponse;
 import com.example.bookingsystem.resource.dtos.auth.LoginRequestDTO;
 import com.example.bookingsystem.resource.dtos.auth.UserResponseDTO;
 import com.example.bookingsystem.resource.dtos.registration.RegisterRequestDTO;
@@ -22,6 +23,9 @@ public class AuthService {
     private final UserRepository userRepository;
     private final OrganizationRepository organizationRepository;
     private final PasswordEncoder passwordEncoder;
+
+    private final JwtService jwtService;
+    private final CurrentUser currentUser;
 
     @Transactional
     public UserResponseDTO register(RegisterRequestDTO request) {
@@ -47,12 +51,23 @@ public class AuthService {
     }
 
     @Transactional(readOnly = true)
-    public UserResponseDTO login(LoginRequestDTO request) {
+    public AuthResponse login(LoginRequestDTO request) {
         AppUser user = userRepository.findByEmail(normalize(request.email()))
                 .filter(AppUser::isEnabled)
                 .filter(found -> passwordEncoder.matches(request.password(), found.getPasswordHash()))
                 .orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
-        return UserResponseDTO.from(user);
+        return new AuthResponse(
+                jwtService.generateToken(user),
+                "Bearer",
+                jwtService.expiresInSeconds(),
+                UserResponseDTO.from(user));
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponseDTO me() {
+        return userRepository.findById(currentUser.userId())
+                .map(UserResponseDTO::from)
+                .orElseThrow(() -> new UnauthorizedException("User no longer exists"));
     }
 
     private String normalize(String email) {

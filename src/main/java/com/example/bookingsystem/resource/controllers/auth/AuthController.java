@@ -1,15 +1,12 @@
 package com.example.bookingsystem.resource.controllers.auth;
 
+import com.example.bookingsystem.resource.dtos.auth.AuthResponse;
 import com.example.bookingsystem.resource.dtos.auth.LoginRequestDTO;
 import com.example.bookingsystem.resource.dtos.auth.UserResponseDTO;
 import com.example.bookingsystem.resource.dtos.registration.RegisterRequestDTO;
 import com.example.bookingsystem.resource.services.auth.AuthService;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 import jakarta.validation.Valid;
@@ -29,7 +26,12 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public UserResponseDTO login(@Valid @RequestBody LoginRequestDTO request) {
+    public AuthResponse login(@Valid @RequestBody LoginRequestDTO request) {
         return service.login(request);
+    }
+
+    @GetMapping("/me")
+    public UserResponseDTO me() {
+        return service.me();
     }
 }
