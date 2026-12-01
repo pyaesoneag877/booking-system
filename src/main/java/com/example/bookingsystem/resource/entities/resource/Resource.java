@@ -1,4 +1,4 @@
-package com.example.bookingsystem.resource.entities;
+package com.example.bookingsystem.resource.entities.resource;
 
 import com.example.bookingsystem.resource.enums.ResourceType;
 import jakarta.persistence.*;

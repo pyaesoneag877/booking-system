@@ -1,6 +1,6 @@
-package com.example.bookingsystem.resource.repositories;
+package com.example.bookingsystem.resource.repositories.resource;
 
-import com.example.bookingsystem.resource.entities.Resource;
+import com.example.bookingsystem.resource.entities.resource.Resource;
 import com.example.bookingsystem.resource.enums.ResourceType;
 import org.springframework.data.jpa.repository.JpaRepository;
 

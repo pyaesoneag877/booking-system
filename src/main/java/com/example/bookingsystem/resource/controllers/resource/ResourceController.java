@@ -1,9 +1,9 @@
-package com.example.bookingsystem.resource.controllers;
+package com.example.bookingsystem.resource.controllers.resource;
 
 import com.example.bookingsystem.resource.dtos.resource.ResourceRequestDTO;
 import com.example.bookingsystem.resource.dtos.resource.ResourceResponseDTO;
 import com.example.bookingsystem.resource.enums.ResourceType;
-import com.example.bookingsystem.resource.services.ResourceService;
+import com.example.bookingsystem.resource.services.resource.ResourceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

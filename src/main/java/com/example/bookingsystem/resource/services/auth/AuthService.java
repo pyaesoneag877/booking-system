@@ -1,8 +1,10 @@
 package com.example.bookingsystem.resource.services.auth;
 
+import com.example.bookingsystem.common.exception.BadRequestException;
 import com.example.bookingsystem.common.exception.ConflictException;
 import com.example.bookingsystem.common.exception.UnauthorizedException;
 import com.example.bookingsystem.resource.dtos.auth.AuthResponse;
+import com.example.bookingsystem.resource.dtos.auth.ChangePasswordRequestDTO;
 import com.example.bookingsystem.resource.dtos.auth.LoginRequestDTO;
 import com.example.bookingsystem.resource.dtos.auth.UserResponseDTO;
 import com.example.bookingsystem.resource.dtos.registration.RegisterRequestDTO;
@@ -61,6 +63,16 @@ public class AuthService {
                 "Bearer",
                 jwtService.expiresInSeconds(),
                 UserResponseDTO.from(user));
+    }
+
+    @Transactional
+    public void changePassword(ChangePasswordRequestDTO request) {
+        AppUser user = userRepository.findById(currentUser.userId())
+                .orElseThrow(() -> new UnauthorizedException("User no longer exists"));
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+            throw new BadRequestException("Current password is incorrect");
+        }
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
     }
 
     @Transactional(readOnly = true)

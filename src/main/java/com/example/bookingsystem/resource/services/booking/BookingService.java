@@ -7,13 +7,14 @@ import com.example.bookingsystem.resource.dtos.booking.BookingRequestDTO;
 import com.example.bookingsystem.resource.dtos.booking.BookingResponseDTO;
 import com.example.bookingsystem.resource.dtos.booking.RescheduleRequestDTO;
 import com.example.bookingsystem.resource.dtos.pagination.PageResponse;
-import com.example.bookingsystem.resource.entities.Resource;
+import com.example.bookingsystem.resource.entities.resource.Resource;
 import com.example.bookingsystem.resource.entities.booking.Booking;
 import com.example.bookingsystem.resource.enums.BookingStatus;
-import com.example.bookingsystem.resource.repositories.ResourceRepository;
+import com.example.bookingsystem.resource.repositories.resource.ResourceRepository;
 import com.example.bookingsystem.resource.repositories.booking.BookingRepository;
 import com.example.bookingsystem.resource.repositories.customer.CustomerRepository;
 import com.example.bookingsystem.resource.services.auth.CurrentUser;
+import com.example.bookingsystem.resource.services.schedule.ScheduleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -33,6 +34,8 @@ public class BookingService {
     private final ResourceRepository resourceRepository;
     private final CustomerRepository customerRepository;
 
+    private final ScheduleService scheduleService;
+
     @Transactional
     public BookingResponseDTO create(BookingRequestDTO request) {
         if (!request.endTime().isAfter(request.startTime())) {
@@ -46,6 +49,8 @@ public class BookingService {
         if (!resource.isActive()) {
             throw new BadRequestException("Resource " + resource.getId() + " is not active");
         }
+
+        scheduleService.assertBookable(resource.getId(), request.startTime(), request.endTime());
 
         customerRepository.findByIdAndOrganizationId(request.customerId(), currentUser.organizationId())
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -102,6 +107,9 @@ public class BookingService {
         if (!booking.getStatus().isOpen()) {
             throw new BadRequestException("Only PENDING or CONFIRMED bookings can be rescheduled");
         }
+
+        scheduleService.assertBookable(booking.getResourceId(), request.startTime(), request.endTime());
+
         booking.setStartTime(request.startTime());
         booking.setEndTime(request.endTime());
         // flush now, so the database can reject an overlap right here (409)

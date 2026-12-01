@@ -1,6 +1,7 @@
 package com.example.bookingsystem.resource.controllers.auth;
 
 import com.example.bookingsystem.resource.dtos.auth.AuthResponse;
+import com.example.bookingsystem.resource.dtos.auth.ChangePasswordRequestDTO;
 import com.example.bookingsystem.resource.dtos.auth.LoginRequestDTO;
 import com.example.bookingsystem.resource.dtos.auth.UserResponseDTO;
 import com.example.bookingsystem.resource.dtos.registration.RegisterRequestDTO;
@@ -28,6 +29,12 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequestDTO request) {
         return service.login(request);
+    }
+
+    @PostMapping("/change-password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(@Valid @RequestBody ChangePasswordRequestDTO request) {
+        service.changePassword(request);
     }
 
     @GetMapping("/me")

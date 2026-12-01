@@ -24,6 +24,9 @@ public class Organization {
     @Column(nullable = false, length = 100, unique = true)
     private String slug;
 
+    @Column(name = "time_zone", nullable = false, length = 50)
+    private String timeZone = "UTC";
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
