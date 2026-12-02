@@ -13,4 +13,6 @@ public interface WorkingHoursRepository extends JpaRepository<WorkingHours, Long
     Optional<WorkingHours> findByResourceIdAndDayOfWeek(Long resourceId, int dayOfWeek);
 
     void deleteByResourceId(Long resourceId);
+
+    boolean existsByResourceId(Long resourceId);
 }

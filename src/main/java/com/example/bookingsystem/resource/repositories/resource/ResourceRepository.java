@@ -11,4 +11,10 @@ public interface ResourceRepository extends JpaRepository<Resource, Long> {
     List<Resource> findByOrganizationIdOrderByNameAsc(Long organizationId);
     List<Resource> findByOrganizationIdAndTypeOrderByNameAsc(Long organizationId, ResourceType type);
     Optional<Resource> findByIdAndOrganizationId(Long id, Long organizationId);
+
+    List<Resource> findByOrganizationIdAndActiveTrueOrderByNameAsc(Long organizationId);
+
+    List<Resource> findByOrganizationIdAndActiveTrueAndTypeOrderByNameAsc(Long organizationId, ResourceType type);
+
+    Optional<Resource> findByIdAndOrganizationIdAndActiveTrue(Long id, Long organizationId);
 }

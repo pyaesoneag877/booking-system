@@ -41,7 +41,13 @@ public class AvailabilityService {
 
     @Transactional(readOnly = true)
     public AvailabilityResponseDTO availability(Long resourceId, LocalDate date,
-                                                int durationMinutes, int stepMinutes) {
+                                             int durationMinutes, int stepMinutes) {
+        return availability(currentUser.organizationId(), resourceId, date, durationMinutes, stepMinutes);
+    }
+
+    @Transactional(readOnly = true)
+    public AvailabilityResponseDTO availability(Long organizationId, Long resourceId, LocalDate date,
+                                             int durationMinutes, int stepMinutes) {
         if (durationMinutes < 5 || durationMinutes > 480) {
             throw new BadRequestException("durationMinutes must be between 5 and 480");
         }
@@ -50,10 +56,10 @@ public class AvailabilityService {
         }
 
         Resource resource = resourceRepository
-                .findByIdAndOrganizationId(resourceId, currentUser.organizationId())
+                .findByIdAndOrganizationId(resourceId, organizationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Resource " + resourceId + " not found"));
 
-        ZoneId zone = scheduleService.organizationZone();
+        ZoneId zone = scheduleService.organizationZone(organizationId);
         List<AvailabilityResponseDTO.Slot> slots = resource.isActive()
                 ? computeSlots(resourceId, date, zone, durationMinutes, stepMinutes)
                 : List.of();

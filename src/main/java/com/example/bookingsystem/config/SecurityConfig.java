@@ -59,6 +59,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/resources/**").hasRole("OWNER")
                         .requestMatchers("/api/staff/**").hasRole("OWNER")
                         .requestMatchers(HttpMethod.PUT, "/api/organization/**").hasRole("OWNER")
+                        .requestMatchers("/api/public/**").permitAll()
                         .requestMatchers("/api/**").hasAnyRole("OWNER", "STAFF")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2

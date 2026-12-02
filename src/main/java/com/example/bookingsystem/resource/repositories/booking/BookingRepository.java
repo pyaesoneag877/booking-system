@@ -28,5 +28,10 @@ public interface BookingRepository
                                @Param("from") Instant from,
                                @Param("to") Instant to);
 
+    Optional<Booking> findByPublicTokenAndOrganizationId(String publicToken, Long organizationId);
+
+    long countByOrganizationIdAndCustomerIdAndStatusInAndEndTimeAfter(
+            Long organizationId, Long customerId, Collection<BookingStatus> statuses, Instant after);
+
     Optional<Booking> findByIdAndOrganizationId(Long id, Long organizationId);
 }

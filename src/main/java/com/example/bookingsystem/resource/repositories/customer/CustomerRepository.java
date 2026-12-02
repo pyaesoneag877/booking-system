@@ -10,5 +10,6 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
     List<Customer> findByOrganizationIdOrderByFullNameAsc(Long organizationId);
     Optional<Customer> findByIdAndOrganizationId(Long id, Long organizationId);
     boolean existsByOrganizationIdAndEmail(Long organizationId, String email);
+    Optional<Customer> findByOrganizationIdAndEmail(Long organizationId, String email);
     boolean existsByOrganizationIdAndEmailAndIdNot(Long organizationId, String email, Long id);
 }

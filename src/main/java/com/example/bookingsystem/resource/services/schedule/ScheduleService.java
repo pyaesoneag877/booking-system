@@ -108,15 +108,25 @@ public class ScheduleService {
     // ---------- rules used by bookings ----------
 
     public ZoneId organizationZone() {
-        return organizationRepository.findById(currentUser.organizationId())
+        return organizationZone(currentUser.organizationId());
+    }
+
+    public ZoneId organizationZone(Long organizationId) {
+        return organizationRepository.findById(organizationId)
                 .map(organization -> ZoneId.of(organization.getTimeZone()))
                 .orElse(ZoneOffset.UTC);
     }
 
     /** Throws 400 if the booking breaks the blocked periods or the working hours. */
+
     @Transactional(readOnly = true)
     public void assertBookable(Long resourceId, Instant start, Instant end) {
-        ZoneId zone = organizationZone();
+        assertBookable(currentUser.organizationId(), resourceId, start, end);
+    }
+
+    @Transactional(readOnly = true)
+    public void assertBookable(Long organizationId, Long resourceId, Instant start, Instant end) {
+        ZoneId zone = organizationZone(organizationId);
         ZonedDateTime localStart = start.atZone(zone);
         ZonedDateTime localEnd = end.atZone(zone);
         LocalDate firstDate = localStart.toLocalDate();
@@ -150,5 +160,10 @@ public class ScheduleService {
     private void requireResource(Long resourceId) {
         resourceRepository.findByIdAndOrganizationId(resourceId, currentUser.organizationId())
                 .orElseThrow(() -> new ResourceNotFoundException("Resource " + resourceId + " not found"));
+    }
+
+    @Transactional(readOnly = true)
+    public boolean hasWorkingHours(Long resourceId) {
+        return workingHoursRepository.existsByResourceId(resourceId);
     }
 }

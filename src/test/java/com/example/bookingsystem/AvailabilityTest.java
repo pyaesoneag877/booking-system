@@ -32,18 +32,6 @@ class AvailabilityTest extends AbstractIntegrationTest {
         return new Setup(token, resourceId, customerId);
     }
 
-    private String allWeek(String open, String close) {
-        StringBuilder days = new StringBuilder();
-        for (DayOfWeek day : DayOfWeek.values()) {
-            if (days.length() > 0) {
-                days.append(",");
-            }
-            days.append("{\"dayOfWeek\":\"%s\",\"openTime\":\"%s\",\"closeTime\":\"%s\"}"
-                    .formatted(day, open, close));
-        }
-        return "{\"days\":[" + days + "]}";
-    }
-
     private Instant at(int hour, int minute) {
         return date.atTime(LocalTime.of(hour, minute)).atZone(ZONE).toInstant();
     }

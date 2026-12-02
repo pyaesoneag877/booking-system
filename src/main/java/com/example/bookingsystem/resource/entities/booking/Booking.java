@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @Table(name = "booking")
@@ -40,6 +41,9 @@ public class Booking {
     @Column(length = 500)
     private String notes;
 
+    @Column(name = "public_token", nullable = false, updatable = false, length = 36, unique = true)
+    private String publicToken;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -51,6 +55,9 @@ public class Booking {
         Instant now = Instant.now();
         this.createdAt = now;
         this.updatedAt = now;
+        if (this.publicToken == null) {
+            this.publicToken = UUID.randomUUID().toString();
+        }
     }
 
     @PreUpdate

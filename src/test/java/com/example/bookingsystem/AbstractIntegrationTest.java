@@ -3,6 +3,7 @@ package com.example.bookingsystem;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.DayOfWeek;
 import java.time.Instant;
 import java.util.TimeZone;
 import java.util.UUID;
@@ -108,6 +109,18 @@ public abstract class AbstractIntegrationTest {
         return """
                 {"resourceId":%d,"customerId":%d,"startTime":"%s","endTime":"%s"}
                 """.formatted(resourceId, customerId, start, end);
+    }
+
+    protected String allWeek(String open, String close) {
+        StringBuilder days = new StringBuilder();
+        for (DayOfWeek day : DayOfWeek.values()) {
+            if (days.length() > 0) {
+                days.append(",");
+            }
+            days.append("{\"dayOfWeek\":\"%s\",\"openTime\":\"%s\",\"closeTime\":\"%s\"}"
+                    .formatted(day, open, close));
+        }
+        return "{\"days\":[" + days + "]}";
     }
 
     protected ResultActions authPutJson(String token, String url, String json) throws Exception {
