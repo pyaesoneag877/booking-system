@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "../api/client";
 import StatusBadge from "../components/StatusBadge";
 import { formatRange } from "../utils/format";
+import NewBookingForm from "../components/NewBookingForm";
 
 const STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"];
 const PAGE_SIZE = 10;
@@ -29,11 +30,15 @@ export default function BookingsPage() {
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState(null);
 
+  const [slug, setSlug] = useState("");
+  const [showForm, setShowForm] = useState(false);
+
   // data used to show names instead of ids
   useEffect(() => {
     Promise.all([api("/api/organization"), api("/api/resources"), api("/api/customers")])
       .then(([organization, resourceList, customerList]) => {
         setTimeZone(organization.timeZone);
+        setSlug(organization.slug);
         setResources(resourceList);
         setCustomers(customerList);
       })
@@ -96,7 +101,34 @@ export default function BookingsPage() {
 
   return (
     <div>
-      <h1>Bookings</h1>
+            <div className="page-header">
+              <h1>Bookings</h1>
+              <button onClick={() => setShowForm(!showForm)}>
+                {showForm ? "Close" : "New booking"}
+              </button>
+            </div>
+      
+            {slug && (
+              <p className="muted">
+                Public booking page:{" "}
+                <a href={`/b/${slug}`} target="_blank" rel="noreferrer">
+                  {`${window.location.origin}/b/${slug}`}
+                </a>
+              </p>
+            )}
+
+            {showForm && (
+              <NewBookingForm
+                resources={resources}
+                customers={customers}
+                timeZone={timeZone}
+                onClose={() => setShowForm(false)}
+                onCreated={async () => {
+                  setShowForm(false);
+                  await loadBookings();
+                }}
+              />
+            )}
 
       <div className="card filters">
         <label>
