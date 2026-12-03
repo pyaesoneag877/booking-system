@@ -107,7 +107,7 @@ export default function BookingsPage() {
                 {showForm ? "Close" : "New booking"}
               </button>
             </div>
-      
+
             {slug && (
               <p className="muted">
                 Public booking page:{" "}

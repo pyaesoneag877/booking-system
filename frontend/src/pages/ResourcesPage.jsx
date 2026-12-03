@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
+import { Link } from "react-router-dom";
 
 const TYPES = ["HOTEL_ROOM", "DOCTOR", "MEETING_ROOM"];
 const EMPTY_FORM = { name: "", type: "MEETING_ROOM", description: "", capacity: "" };
@@ -134,6 +135,7 @@ export default function ResourcesPage() {
                 <td>{resource.description ?? ""}</td>
                 {isOwner && (
                   <td>
+                    <Link to={`/resources/${resource.id}/schedule`}>Schedule</Link>{" "}
                     <button className="danger" onClick={() => handleDelete(resource)}>
                       Delete
                     </button>

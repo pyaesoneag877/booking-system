@@ -18,11 +18,13 @@ export default function Layout() {
           <NavLink to="/bookings">Bookings</NavLink>
           <NavLink to="/customers">Customers</NavLink>
           <NavLink to="/resources">Resources</NavLink>
+            {user.role === "OWNER" && <NavLink to="/staff">Staff</NavLink>}
+            {user.role === "OWNER" && <NavLink to="/settings">Settings</NavLink>}
         </nav>
         <div className="spacer" />
-        <span className="muted">
+        <NavLink to="/account">
           {user.fullName} ({user.role})
-        </span>
+        </NavLink>
         <button onClick={handleLogout}>
           Log out
         </button>

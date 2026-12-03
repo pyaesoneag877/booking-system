@@ -6,10 +6,14 @@ import RegisterPage from "./pages/RegisterPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import BookingsPage from "./pages/BookingsPage";
 import CustomersPage from "./pages/CustomersPage";
-
 import PublicLayout from "./components/PublicLayout";
 import PublicBookingPage from "./pages/PublicBookingPage";
 import PublicBookingStatusPage from "./pages/PublicBookingStatusPage";
+import OwnerRoute from "./auth/OwnerRoute";
+import AccountPage from "./pages/AccountPage";
+import SchedulePage from "./pages/SchedulePage";
+import SettingsPage from "./pages/SettingsPage";
+import StaffPage from "./pages/StaffPage";
 
 export default function App() {
   return (
@@ -22,9 +26,15 @@ export default function App() {
         </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-        <Route path="/bookings" element={<BookingsPage />} />
-        <Route path="/customers" element={<CustomersPage />} />
-        <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/bookings" element={<BookingsPage />} />
+            <Route path="/customers" element={<CustomersPage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/account" element={<AccountPage />} />
+            <Route element={<OwnerRoute />}>
+                <Route path="/staff" element={<StaffPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/resources/:resourceId/schedule" element={<SchedulePage />} />
+            </Route>
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/bookings" replace />} />

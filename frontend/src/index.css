@@ -361,3 +361,46 @@ a {
   align-items: center;
   flex-wrap: wrap;
 }
+
+/* ---------- Day 13: settings, schedule, staff ---------- */
+
+.success {
+  color: var(--brown);
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.inline-form {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.inline-form label {
+  margin-bottom: 0;
+}
+
+.week td {
+  vertical-align: middle;
+}
+
+.week input[type="time"] {
+  width: 8.5rem;
+  margin: 0;
+}
+
+.week label.inline {
+  margin: 0;
+}
+
+.week-tools {
+  margin-top: 0.75rem;
+}
+
+.copy-box {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
