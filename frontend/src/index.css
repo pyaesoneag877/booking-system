@@ -404,3 +404,100 @@ a {
   align-items: center;
   flex-wrap: wrap;
 }
+
+/* ---------- Day 14: calendar ---------- */
+
+.calendar-wrap {
+  padding: 0.75rem;
+}
+
+.calendar-wrap .fc {
+  --fc-border-color: rgba(59, 36, 24, 0.2);
+  --fc-page-bg-color: var(--card);
+  --fc-neutral-bg-color: var(--cream);
+  --fc-today-bg-color: rgba(190, 197, 255, 0.3);
+  --fc-now-indicator-color: var(--error);
+  --fc-list-event-hover-bg-color: rgba(190, 197, 255, 0.25);
+  --fc-button-bg-color: var(--button);
+  --fc-button-border-color: var(--brown);
+  --fc-button-text-color: var(--brown);
+  --fc-button-hover-bg-color: #aab2ff;
+  --fc-button-hover-border-color: var(--brown);
+  --fc-button-active-bg-color: var(--brown);
+  --fc-button-active-border-color: var(--brown);
+  font-size: 0.9rem;
+}
+
+.calendar-wrap .fc .fc-button-primary:not(:disabled).fc-button-active,
+.calendar-wrap .fc .fc-button-primary:not(:disabled):active {
+  color: var(--cream);
+}
+
+.calendar-wrap .fc .fc-toolbar-title {
+  font-size: 1.2rem;
+}
+
+.calendar-wrap .fc .event-pending {
+  --fc-event-bg-color: var(--button);
+  --fc-event-border-color: var(--brown);
+  --fc-event-text-color: var(--brown);
+}
+
+.calendar-wrap .fc .event-confirmed {
+  --fc-event-bg-color: var(--brown);
+  --fc-event-border-color: var(--brown);
+  --fc-event-text-color: var(--cream);
+}
+
+.calendar-wrap .fc .event-completed {
+  --fc-event-bg-color: var(--card);
+  --fc-event-border-color: var(--brown);
+  --fc-event-text-color: var(--brown);
+}
+
+.calendar-wrap .fc .event-cancelled {
+  --fc-event-bg-color: var(--cream);
+  --fc-event-border-color: rgba(59, 36, 24, 0.5);
+  --fc-event-text-color: rgba(59, 36, 24, 0.7);
+  text-decoration: line-through;
+}
+
+.legend {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(59, 36, 24, 0.55);
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.detail-list dt {
+  color: var(--muted);
+}
+
+.detail-list dd {
+  margin: 0;
+}

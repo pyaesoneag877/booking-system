@@ -15,9 +15,10 @@ export default function Layout() {
       <header className="topbar">
         <strong>Booking System</strong>
         <nav>
-          <NavLink to="/bookings">Bookings</NavLink>
-          <NavLink to="/customers">Customers</NavLink>
-          <NavLink to="/resources">Resources</NavLink>
+              <NavLink to="/calendar">Calendar</NavLink>
+              <NavLink to="/bookings">Bookings</NavLink>
+              <NavLink to="/customers">Customers</NavLink>
+              <NavLink to="/resources">Resources</NavLink>
             {user.role === "OWNER" && <NavLink to="/staff">Staff</NavLink>}
             {user.role === "OWNER" && <NavLink to="/settings">Settings</NavLink>}
         </nav>

@@ -14,6 +14,7 @@ import AccountPage from "./pages/AccountPage";
 import SchedulePage from "./pages/SchedulePage";
 import SettingsPage from "./pages/SettingsPage";
 import StaffPage from "./pages/StaffPage";
+import CalendarPage from "./pages/CalendarPage";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
             <Route path="/customers" element={<CustomersPage />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/calendar" element={<CalendarPage />} />
             <Route element={<OwnerRoute />}>
                 <Route path="/staff" element={<StaffPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
