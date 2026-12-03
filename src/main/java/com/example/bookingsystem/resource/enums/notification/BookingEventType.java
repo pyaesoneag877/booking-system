@@ -4,5 +4,6 @@ public enum BookingEventType {
     CREATED,
     CONFIRMED,
     CANCELLED,
-    RESCHEDULED
+    RESCHEDULED,
+    REMINDER
 }

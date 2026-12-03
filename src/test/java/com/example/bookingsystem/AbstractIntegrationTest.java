@@ -5,14 +5,18 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.time.DayOfWeek;
 import java.time.Instant;
+import java.util.Arrays;
+import java.util.List;
 import java.util.TimeZone;
 import java.util.UUID;
 
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -21,7 +25,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import com.jayway.jsonpath.JsonPath;
 
-@SpringBootTest
+@SpringBootTest(properties = "app.reminders.enabled=false")
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 public abstract class AbstractIntegrationTest {
@@ -137,5 +141,16 @@ public abstract class AbstractIntegrationTest {
 
     protected ResultActions authDelete(String token, String url) throws Exception {
         return mockMvc.perform(delete(url).header("Authorization", "Bearer " + token));
+    }
+
+    /** All emails the mock mail sender received for one address. */
+    protected List<SimpleMailMessage> mailsTo(String email) {
+        return Mockito.mockingDetails(mailSender).getInvocations().stream()
+                .filter(invocation -> invocation.getMethod().getName().equals("send"))
+                .map(invocation -> invocation.getArguments()[0])
+                .filter(SimpleMailMessage.class::isInstance)
+                .map(SimpleMailMessage.class::cast)
+                .filter(message -> message.getTo() != null && Arrays.asList(message.getTo()).contains(email))
+                .toList();
     }
 }

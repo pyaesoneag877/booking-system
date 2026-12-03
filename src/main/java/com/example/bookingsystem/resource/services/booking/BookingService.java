@@ -123,6 +123,7 @@ public class BookingService {
 
         booking.setStartTime(request.startTime());
         booking.setEndTime(request.endTime());
+        booking.setReminderProcessedAt(null);
         Booking saved = bookingRepository.saveAndFlush(booking);
         events.publishEvent(new BookingEvent(saved.getId(), BookingEventType.RESCHEDULED));
         return BookingResponseDTO.from(saved);

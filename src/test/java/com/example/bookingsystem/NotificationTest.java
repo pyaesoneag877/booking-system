@@ -17,15 +17,6 @@ import org.springframework.mail.SimpleMailMessage;
 class NotificationTest extends AbstractIntegrationTest {
 
     /** All emails the mock mail sender received for one address. */
-    private List<SimpleMailMessage> mailsTo(String email) {
-        return Mockito.mockingDetails(mailSender).getInvocations().stream()
-                .filter(invocation -> invocation.getMethod().getName().equals("send"))
-                .map(invocation -> invocation.getArguments()[0])
-                .filter(SimpleMailMessage.class::isInstance)
-                .map(SimpleMailMessage.class::cast)
-                .filter(message -> message.getTo() != null && Arrays.asList(message.getTo()).contains(email))
-                .toList();
-    }
 
     @Test
     void customerReceivesEmailsForTheBookingLifecycle() throws Exception {

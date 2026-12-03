@@ -38,6 +38,9 @@ public class Booking {
     @Column(nullable = false, length = 20)
     private BookingStatus status;
 
+    @Column(name = "reminder_processed_at")
+    private Instant reminderProcessedAt;
+
     @Column(length = 500)
     private String notes;
 

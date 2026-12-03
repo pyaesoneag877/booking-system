@@ -95,6 +95,7 @@ public class BookingNotificationService {
 
     private String subject(BookingEventType type) {
         return switch (type) {
+            case REMINDER -> "Reminder: your booking is coming up";
             case CREATED -> "We received your booking request";
             case CONFIRMED -> "Your booking is confirmed";
             case CANCELLED -> "Your booking was cancelled";
@@ -104,6 +105,7 @@ public class BookingNotificationService {
 
     private String intro(BookingEventType type, String businessName) {
         return switch (type) {
+            case REMINDER -> "This is a friendly reminder about your upcoming booking.";
             case CREATED -> "We received your booking request. " + businessName + " will confirm it soon.";
             case CONFIRMED -> "Good news: your booking is confirmed.";
             case CANCELLED -> "Your booking has been cancelled.";
