@@ -1,3 +1,13 @@
+:root {
+  --brown: #3b2418;
+  --cream: #f2e8da;
+  --button: #bec5ff;
+  --card: #faf5ec;
+  --line: rgba(59, 36, 24, 0.2);
+  --muted: rgba(59, 36, 24, 0.7);
+  --error: #9b1c1c;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,31 +15,52 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f4f6f8;
-  color: #1f2933;
+  background: var(--cream);
+  color: var(--brown);
 }
+
+/* ---------- top bar ---------- */
 
 .topbar {
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1.5rem;
-  background: #fff;
-  border-bottom: 1px solid #dde3ea;
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: 1rem;
 }
 
 .topbar nav a {
-  color: #2563eb;
+  color: var(--cream);
   text-decoration: none;
   font-weight: 500;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+
+.topbar nav a.active {
+  border-bottom-color: var(--button);
+}
+
+.topbar .muted {
+  color: var(--cream);
+  opacity: 0.8;
 }
 
 .spacer {
   flex: 1;
 }
 
+/* ---------- layout ---------- */
+
 .container {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 1.5rem;
 }
@@ -43,16 +74,16 @@ body {
   max-width: 400px;
   margin: 4rem auto;
   padding: 2rem;
-  background: #fff;
-  border: 1px solid #dde3ea;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 8px;
 }
 
 .card {
   padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
-  background: #fff;
-  border: 1px solid #dde3ea;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 8px;
 }
 
@@ -64,6 +95,8 @@ h2 {
   margin-top: 0;
   font-size: 1.1rem;
 }
+
+/* ---------- forms ---------- */
 
 label {
   display: block;
@@ -78,9 +111,30 @@ select {
   width: 100%;
   margin-top: 0.25rem;
   padding: 0.5rem;
-  border: 1px solid #c3ccd6;
-  border-radius: 4px;
+  border: 1px solid rgba(59, 36, 24, 0.35);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--brown);
   font: inherit;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--brown);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+}
+
+label.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .row {
@@ -92,50 +146,136 @@ select {
   flex: 1;
 }
 
+.filters {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filters label {
+  margin-bottom: 0;
+  min-width: 160px;
+}
+
+.filters label.inline {
+  min-width: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- buttons ---------- */
+
 button {
   padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 4px;
-  background: #2563eb;
-  color: #fff;
+  border: 1px solid var(--brown);
+  border-radius: 6px;
+  background: var(--button);
+  color: var(--brown);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
 button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: default;
 }
 
 button.secondary {
-  background: #e5e9ef;
-  color: #1f2933;
+  background: transparent;
 }
 
 button.danger {
-  background: #dc2626;
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+td button {
   padding: 0.25rem 0.6rem;
+  margin-right: 0.4rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
-  border: 1px solid #dde3ea;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+thead th {
+  background: var(--brown);
+  color: var(--cream);
+  font-weight: 600;
 }
 
 th,
 td {
   padding: 0.6rem 0.75rem;
   text-align: left;
-  border-bottom: 1px solid #edf0f4;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- status badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--brown);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-pending {
+  background: var(--button);
+}
+
+.badge-confirmed {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.badge-completed {
+  background: transparent;
+}
+
+.badge-cancelled {
+  background: transparent;
+  color: var(--muted);
+  border-style: dashed;
+  text-decoration: line-through;
+}
+
+/* ---------- misc ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .error {
-  color: #b91c1c;
+  color: var(--error);
   margin: 0.5rem 0;
 }
 
 .muted {
-  color: #6b7785;
+  color: var(--muted);
 }
