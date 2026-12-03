@@ -2,6 +2,7 @@ package com.example.bookingsystem.resource.services.booking;
 
 import com.example.bookingsystem.common.exception.BadRequestException;
 import com.example.bookingsystem.common.exception.ResourceNotFoundException;
+import com.example.bookingsystem.notification.BookingEvent;
 import com.example.bookingsystem.resource.domain.BookingSpecifications;
 import com.example.bookingsystem.resource.dtos.booking.BookingRequestDTO;
 import com.example.bookingsystem.resource.dtos.booking.BookingResponseDTO;
@@ -10,12 +11,14 @@ import com.example.bookingsystem.resource.dtos.pagination.PageResponse;
 import com.example.bookingsystem.resource.entities.resource.Resource;
 import com.example.bookingsystem.resource.entities.booking.Booking;
 import com.example.bookingsystem.resource.enums.BookingStatus;
+import com.example.bookingsystem.resource.enums.notification.BookingEventType;
 import com.example.bookingsystem.resource.repositories.resource.ResourceRepository;
 import com.example.bookingsystem.resource.repositories.booking.BookingRepository;
 import com.example.bookingsystem.resource.repositories.customer.CustomerRepository;
 import com.example.bookingsystem.resource.services.auth.CurrentUser;
 import com.example.bookingsystem.resource.services.schedule.ScheduleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -35,6 +38,8 @@ public class BookingService {
     private final CustomerRepository customerRepository;
 
     private final ScheduleService scheduleService;
+
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public BookingResponseDTO create(BookingRequestDTO request) {
@@ -65,8 +70,9 @@ public class BookingService {
         booking.setNotes(request.notes());
         booking.setStatus(BookingStatus.PENDING);
 
-        // saveAndFlush sends the INSERT now, so the database can reject an overlap right here
-        return BookingResponseDTO.from(bookingRepository.saveAndFlush(booking));
+        Booking saved = bookingRepository.saveAndFlush(booking);
+        events.publishEvent(new BookingEvent(saved.getId(), BookingEventType.CREATED));
+        return BookingResponseDTO.from(saved);
     }
 
     @Transactional(readOnly = true)
@@ -95,6 +101,11 @@ public class BookingService {
                     "Cannot change booking status from " + booking.getStatus() + " to " + target);
         }
         booking.setStatus(target);
+        if (target == BookingStatus.CONFIRMED) {
+            events.publishEvent(new BookingEvent(booking.getId(), BookingEventType.CONFIRMED));
+        } else if (target == BookingStatus.CANCELLED) {
+            events.publishEvent(new BookingEvent(booking.getId(), BookingEventType.CANCELLED));
+        }
         return BookingResponseDTO.from(booking);
     }
 
@@ -112,8 +123,9 @@ public class BookingService {
 
         booking.setStartTime(request.startTime());
         booking.setEndTime(request.endTime());
-        // flush now, so the database can reject an overlap right here (409)
-        return BookingResponseDTO.from(bookingRepository.saveAndFlush(booking));
+        Booking saved = bookingRepository.saveAndFlush(booking);
+        events.publishEvent(new BookingEvent(saved.getId(), BookingEventType.RESCHEDULED));
+        return BookingResponseDTO.from(saved);
     }
 
     @Transactional(readOnly = true)

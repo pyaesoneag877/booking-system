@@ -114,6 +114,8 @@ export default function PublicBookingPage() {
           Keep this reference. You need it to check or cancel your booking. The business will
           confirm your request.
         </p>
+        <p className="muted">A confirmation email is on its way to {form.customerEmail}.</p>
+
         <div className="actions">
           <Link to={`/b/${slug}/booking/${booked.reference}`}>View or cancel this booking</Link>
           <button onClick={bookAnother}>Book another time</button>

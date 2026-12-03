@@ -3,6 +3,7 @@ package com.example.bookingsystem.resource.services.publicapi;
 import com.example.bookingsystem.common.exception.BadRequestException;
 import com.example.bookingsystem.common.exception.ConflictException;
 import com.example.bookingsystem.common.exception.ResourceNotFoundException;
+import com.example.bookingsystem.notification.BookingEvent;
 import com.example.bookingsystem.resource.dtos.pubicapi.PublicBookingRequestDTO;
 import com.example.bookingsystem.resource.dtos.pubicapi.PublicBookingResponseDTO;
 import com.example.bookingsystem.resource.entities.booking.Booking;
@@ -10,11 +11,13 @@ import com.example.bookingsystem.resource.entities.customer.Customer;
 import com.example.bookingsystem.resource.entities.resource.Resource;
 import com.example.bookingsystem.resource.entities.tenant.Organization;
 import com.example.bookingsystem.resource.enums.BookingStatus;
+import com.example.bookingsystem.resource.enums.notification.BookingEventType;
 import com.example.bookingsystem.resource.repositories.booking.BookingRepository;
 import com.example.bookingsystem.resource.repositories.customer.CustomerRepository;
 import com.example.bookingsystem.resource.repositories.resource.ResourceRepository;
 import com.example.bookingsystem.resource.services.schedule.ScheduleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +39,8 @@ public class PublicBookingService {
     private final CustomerRepository customerRepository;
     private final BookingRepository bookingRepository;
     private final ScheduleService scheduleService;
+
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public PublicBookingResponseDTO create(String slug, PublicBookingRequestDTO request) {
@@ -75,6 +80,7 @@ public class PublicBookingService {
 
         // flush now, so the database can reject an overlap right here (409)
         bookingRepository.saveAndFlush(booking);
+        events.publishEvent(new BookingEvent(booking.getId(), BookingEventType.CREATED));
         return PublicBookingResponseDTO.from(booking, resource.getName());
     }
 
@@ -93,6 +99,7 @@ public class PublicBookingService {
             throw new BadRequestException("A booking that has already started cannot be cancelled online");
         }
         booking.setStatus(BookingStatus.CANCELLED);
+        events.publishEvent(new BookingEvent(booking.getId(), BookingEventType.CANCELLED));
         return toResponse(booking);
     }
 

@@ -1,4 +1,11 @@
 services:
+  mailpit:
+    image: axllent/mailpit
+    container_name: booking-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
   db:
     image: postgres:16
     container_name: booking-db
