@@ -20,6 +20,7 @@ const STATUS_COLORS = {
   CONFIRMED: { color: "#3b2418", contrast: "#f2e8da" },
   COMPLETED: { color: "#6b5546", contrast: "#f2e8da" },
   CANCELLED: { color: "#dcd2c4", contrast: "#3b2418" },
+  NO_SHOW: { color: "#9b1c1c", contrast: "#f2e8da" },
 };
 
 const ACTIONS = {
@@ -285,7 +286,9 @@ export default function CalendarPage() {
               )}
             </dl>
             <div className="actions">
-              {(ACTIONS[selected.status] ?? []).map(([action, label]) => (
+            {(ACTIONS[selected.status] ?? [])
+              .filter(([action]) => isAvailable(action, selected))
+              .map(([action, label]) => (
                 <button
                   key={action}
                   className={action === "cancel" ? "danger" : ""}

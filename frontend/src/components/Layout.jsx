@@ -21,6 +21,7 @@ export default function Layout() {
               <NavLink to="/resources">Resources</NavLink>
             {user.role === "OWNER" && <NavLink to="/staff">Staff</NavLink>}
             {user.role === "OWNER" && <NavLink to="/settings">Settings</NavLink>}
+            {user.role === "OWNER" && <NavLink to="/dashboard">Dashboard</NavLink>}
         </nav>
         <div className="spacer" />
         <NavLink to="/account">

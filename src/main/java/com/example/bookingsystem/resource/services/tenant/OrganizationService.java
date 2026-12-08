@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZoneId;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -20,6 +21,13 @@ public class OrganizationService {
     private final OrganizationRepository repository;
     private final CurrentUser currentUser;
 
+    private static final Map<String, String> RENAMED_ZONES = Map.of(
+            "Asia/Rangoon", "Asia/Yangon",
+            "Asia/Calcutta", "Asia/Kolkata",
+            "Asia/Saigon", "Asia/Ho_Chi_Minh",
+            "Asia/Katmandu", "Asia/Kathmandu",
+            "Asia/Dacca", "Asia/Dhaka");
+
     @Transactional(readOnly = true)
     public OrganizationResponseDTO get() {
         return OrganizationResponseDTO.from(getOrThrow());
@@ -27,7 +35,9 @@ public class OrganizationService {
 
     @Transactional
     public OrganizationResponseDTO updateTimeZone(TimeZoneRequestDTO request) {
-        String timeZone = request.timeZone().trim();
+        String entered = request.timeZone().trim();
+        String timeZone = RENAMED_ZONES.getOrDefault(entered, entered);
+
         if (!ZoneId.getAvailableZoneIds().contains(timeZone)) {
             throw new BadRequestException("Unknown time zone: " + timeZone + " (example: Asia/Yangon)");
         }

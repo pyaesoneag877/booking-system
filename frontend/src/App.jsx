@@ -15,6 +15,7 @@ import SchedulePage from "./pages/SchedulePage";
 import SettingsPage from "./pages/SettingsPage";
 import StaffPage from "./pages/StaffPage";
 import CalendarPage from "./pages/CalendarPage";
+import DashboardPage from "./pages/DashboardPage";
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route element={<OwnerRoute />}>
                 <Route path="/staff" element={<StaffPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/resources/:resourceId/schedule" element={<SchedulePage />} />
             </Route>
         </Route>

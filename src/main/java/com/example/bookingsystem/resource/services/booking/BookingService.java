@@ -100,6 +100,9 @@ public class BookingService {
             throw new BadRequestException(
                     "Cannot change booking status from " + booking.getStatus() + " to " + target);
         }
+        if (target == BookingStatus.NO_SHOW && booking.getStartTime().isAfter(Instant.now())) {
+            throw new BadRequestException("A booking can only be marked as no-show after it has started");
+        }
         booking.setStatus(target);
         if (target == BookingStatus.CONFIRMED) {
             events.publishEvent(new BookingEvent(booking.getId(), BookingEventType.CONFIRMED));

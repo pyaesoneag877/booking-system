@@ -60,6 +60,11 @@ public class BookingController {
         return service.changeStatus(id, BookingStatus.CANCELLED);
     }
 
+    @PostMapping("/{id}/no-show")
+    public BookingResponseDTO noShow(@PathVariable("id") Long id) {
+        return service.changeStatus(id, BookingStatus.NO_SHOW);
+    }
+
     @PutMapping("/{id}/reschedule")
     public BookingResponseDTO reschedule(@PathVariable("id") Long id,
                                       @Valid @RequestBody RescheduleRequestDTO request) {

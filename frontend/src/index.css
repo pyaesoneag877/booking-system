@@ -501,3 +501,162 @@ a {
 .detail-list dd {
   margin: 0;
 }
+
+/* ---------- Day 17: dashboard ---------- */
+
+.badge-no_show {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 760px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 200px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--brown);
+}
+
+.chart-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  flex-shrink: 0;
+  background: var(--brown);
+  border-radius: 2px 2px 0 0;
+}
+
+.chart-bar.extra {
+  background: var(--button);
+  border: 1px solid var(--brown);
+  border-bottom: none;
+}
+
+.chart-value {
+  flex-shrink: 0;
+  line-height: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.chart-labels {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.25rem;
+}
+
+.chart-label {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  border: 1px solid var(--brown);
+  border-radius: 2px;
+}
+
+.legend-dot.main {
+  background: var(--brown);
+}
+
+.legend-dot.extra {
+  background: var(--button);
+}
+
+.hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hbar-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 2.5rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.hbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hbar-track {
+  height: 0.9rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hbar-fill {
+  height: 100%;
+  background: var(--brown);
+}
+
+.hbar-value {
+  text-align: right;
+  font-weight: 600;
+}

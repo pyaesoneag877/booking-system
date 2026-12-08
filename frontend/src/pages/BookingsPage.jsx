@@ -15,9 +15,15 @@ const ACTIONS = {
   ],
   CONFIRMED: [
     ["complete", "Complete"],
+    ["no-show", "No-show"],
     ["cancel", "Cancel"],
   ],
 };
+
+// "no-show" only makes sense once the booking has started
+function isAvailable(action, booking) {
+  return action !== "no-show" || new Date(booking.startTime) <= new Date();
+}
 
 export default function BookingsPage() {
   const [timeZone, setTimeZone] = useState("UTC");
@@ -193,7 +199,9 @@ export default function BookingsPage() {
                   </td>
                   <td>{booking.notes ?? ""}</td>
                   <td>
-                    {(ACTIONS[booking.status] ?? []).map(([action, label]) => (
+                    {(ACTIONS[booking.status] ?? [])
+                      .filter(([action]) => isAvailable(action, booking))
+                      .map(([action, label]) => (
                       <button
                         key={action}
                         className={action === "cancel" ? "danger" : ""}
