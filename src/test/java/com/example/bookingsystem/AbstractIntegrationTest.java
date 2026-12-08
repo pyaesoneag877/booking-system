@@ -25,7 +25,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import com.jayway.jsonpath.JsonPath;
 
-@SpringBootTest(properties = "app.reminders.enabled=false")
+@SpringBootTest(properties = {"app.reminders.enabled=false", "app.rate-limit.enabled=false"})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 public abstract class AbstractIntegrationTest {

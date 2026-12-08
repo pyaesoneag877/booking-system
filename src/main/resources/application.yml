@@ -11,6 +11,12 @@ app:
     enabled: ${REMINDERS_ENABLED:true}
     hours-before: 24
     interval-ms: 60000
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    login-limit: 10            # per minute, per IP address
+    register-limit: 5          # per hour, per IP address
+    public-booking-limit: 10   # per 10 minutes, per IP address
+    general-limit: 300         # per minute, per IP address, all /api calls
 
 spring:
   application:
